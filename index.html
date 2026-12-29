@@ -454,7 +454,12 @@
         </button>
       </div>
       <div class="p-4 sm:p-5 bg-[#eaf3f5] overflow-auto flex items-center justify-center">
-        <canvas id="export-canvas" class="max-w-full h-auto rounded-xl shadow-md"></canvas>
+        <img
+          id="export-preview-img"
+          alt="Team Lineup Preview"
+          class="w-full h-auto max-h-[65vh] object-contain rounded-xl shadow-md"
+        />
+        <canvas id="export-canvas" class="hidden"></canvas>
       </div>
       <div class="px-5 py-3.5 border-t border-gray-100 flex flex-wrap items-center justify-end gap-2 bg-white">
         <button
@@ -1161,6 +1166,12 @@
 
       drawColumn(darkPlayers, padX + sideW / 2);
       drawColumn(lightPlayers, padX + sideW + vsW + sideW / 2);
+
+      // Update proportional preview image from off-screen canvas
+      const previewImg = document.getElementById('export-preview-img');
+      if (previewImg) {
+        previewImg.src = canvas.toDataURL('image/png');
+      }
 
       // Open preview modal
       const modal = document.getElementById('image-modal');
