@@ -126,32 +126,25 @@
 
     <!-- Top Header Card -->
     <header class="bg-white rounded-2xl card-shadow px-5 py-5 sm:px-8 sm:py-6 flex flex-col gap-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <!-- Editable Title & Date -->
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-lg sm:text-xl md:text-2xl">
-          <input
-            id="game-title"
-            type="text"
-            value="Tuesday Hockey @ Thompson"
-            aria-label="Game Title"
-            class="font-bold text-gray-900 bg-transparent border border-transparent hover:border-gray-200 focus:border-blue-400 focus:bg-blue-50/30 focus:outline-none rounded-lg px-2 py-0.5 transition text-center sm:text-left max-w-full"
-          />
-          <span class="text-gray-400 font-light hidden sm:inline">:</span>
-          <div class="relative inline-flex items-center">
-            <input
-              id="game-date"
-              type="date"
-              value="2026-10-13"
-              aria-label="Game Date"
-              class="font-normal text-gray-700 bg-gray-50 hover:bg-gray-100 focus:bg-white border border-gray-200 focus:border-blue-400 focus:outline-none rounded-lg px-2.5 py-1 text-base sm:text-lg transition cursor-pointer"
-            />
-          </div>
-        </div>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Editable Title (left-aligned, full room) -->
+        <input
+          id="game-title"
+          type="text"
+          value="Tuesday Hockey @ Thompson"
+          aria-label="Game Title"
+          class="flex-1 min-w-0 text-left text-lg sm:text-xl md:text-2xl font-bold text-gray-900 bg-transparent border border-transparent hover:border-gray-200 focus:border-blue-400 focus:bg-blue-50/30 focus:outline-none rounded-lg px-2 py-0.5 -ml-2 transition"
+        />
 
-        <!-- Sync Status Badge -->
-        <div id="sync-status" class="flex items-center justify-center sm:justify-end gap-1.5 text-xs font-medium text-gray-500">
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-gray-300"></span>
-          <span id="sync-text">Connecting...</span>
+        <!-- Date Selector (right-aligned) -->
+        <div class="relative inline-flex items-center shrink-0">
+          <input
+            id="game-date"
+            type="date"
+            value="2026-10-13"
+            aria-label="Game Date"
+            class="font-normal text-gray-700 bg-gray-50 hover:bg-gray-100 focus:bg-white border border-gray-200 focus:border-blue-400 focus:outline-none rounded-lg px-2.5 py-1 text-base sm:text-lg transition cursor-pointer"
+          />
         </div>
       </div>
 
